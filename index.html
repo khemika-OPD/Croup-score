@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Westley Croup Score - Khemika-OPD Takhli</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        :root { --primary: #0ea5e9; --secondary: #db2777; --bg: #fdf2f8; }
+        body { font-family: 'Sarabun', sans-serif; background-color: var(--bg); margin: 0; padding: 20px; display: flex; justify-content: center; }
+        .container { background: white; max-width: 500px; width: 100%; border-radius: 25px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 1px solid #fbcfe8; }
+        .header { background: linear-gradient(135deg, #0ea5e9 0%, #db2777 100%); color: white; padding: 30px; text-align: center; }
+        .content { padding: 25px; }
+        .item { margin-bottom: 15px; padding: 12px; border-radius: 12px; background: #fffafb; border: 1px solid #fce7f3; }
+        label { display: block; font-weight: bold; margin-bottom: 8px; color: #831843; font-size: 15px; }
+        select { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #f9a8d4; font-size: 14px; background-color: white; }
+        .calc-btn { width: 100%; padding: 18px; background: linear-gradient(to right, #0ea5e9, #db2777); color: white; border: none; border-radius: 15px; font-size: 20px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        #result-box { margin-top: 25px; padding: 20px; border-radius: 15px; text-align: center; display: none; }
+        .footer { background: #f8fafc; padding: 20px; text-align: center; font-size: 14px; color: #64748b; }
+        .dev-name { color: #db2777; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Westley Croup Score</h1>
+        <p>ประเมินความรุนแรงโรคครูปในเด็ก</p>
+    </div>
+    <div class="content">
+        <div class="item"><label>1. เสียงหายใจเข้า (Inspiratory Stridor)</label><select id="q1">
+            <option value="0">0: ไม่มี</option>
+            <option value="1">1: มีเมื่อร้องหรือทำกิจกรรม</option>
+            <option value="2">2: มีขณะพัก</option>
+        </select></div>
+        
+        <div class="item"><label>2. การดึงรั้งของทรวงอก (Retractions)</label><select id="q2">
+            <option value="0">0: ไม่มี</option>
+            <option value="1">1: เล็กน้อย (Mild)</option>
+            <option value="2">2: ปานกลาง (Moderate)</option>
+            <option value="3">3: รุนแรง (Severe)</option>
+        </select></div>
+
+        <div class="item"><label>3. การเข้าของลมในปอด (Air Entry)</label><select id="q3">
+            <option value="0">0: ปกติ</option>
+            <option value="1">1: ลดลงเล็กน้อย</option>
+            <option value="2">2: ลดลงอย่างมาก</option>
+        </select></div>
+
+        <div class="item"><label>4. ภาวะเขียว (Cyanosis)</label><select id="q4">
+            <option value="0">0: ไม่มี</option>
+            <option value="4">4: มีเมื่อร้องหรือทำกิจกรรม</option>
+            <option value="5">5: มีขณะพัก</option>
+        </select></div>
+
+        <div class="item"><label>5. ระดับความรู้สึกตัว (Consciousness)</label><select id="q5">
+            <option value="0">0: ปกติ/ตื่นดี</option>
+            <option value="5">5: ซึมลง/สับสน/ไม่รู้สึกตัว</option>
+        </select></div>
+
+        <button class="calc-btn" onclick="calcCroup()">ประเมินความรุนแรง</button>
+        
+        <div id="result-box">
+            <div id="sc" style="font-size: 32px; font-weight: bold;"></div>
+            <div id="st" style="font-size: 20px; margin-top: 10px; font-weight: bold;"></div>
+            <div id="action" style="font-size: 15px; margin-top: 10px; line-height: 1.4;"></div>
+        </div>
+    </div>
+    <div style="text-align:center; padding:10px;">
+        <button onclick="toggleQR()" style="border:none; background:none; cursor:pointer; color:#999; font-size:12px;">[ QR Code ]</button>
+        <div id="qr-cont" style="display:none; justify-content:center; margin-top:10px;"><div id="qrcode"></div></div>
+    </div>
+    <div class="footer">พัฒนาโดย <span class="dev-name">Khemika-OPD Takhli</span></div>
+</div>
+
+<script>
+    function calcCroup() {
+        let t = 0;
+        for(let i=1; i<=5; i++) t += parseInt(document.getElementById('q' + i).value);
+        
+        const resBox = document.getElementById('result-box');
+        let status = "", action = "", bg = "", color = "";
+
+        if (t <= 2) {
+            status = "Mild Croup (เล็กน้อย)";
+            action = "✅ Action: ให้ Dexamethasone (0.15-0.6 mg/kg) กินครั้งเดียว และสังเกตอาการที่บ้านได้";
+            bg = "#d1fae5"; color = "#065f46";
+        } else if (t <= 7) {
+            status = "Moderate Croup (ปานกลาง)";
+            action = "⚠️ Action: ให้ Nebulized Adrenaline และ Dexamethasone สังเกตอาการที่ ER อย่างน้อย 4 ชม.";
+            bg = "#fef3c7"; color = "#92400e";
+        } else {
+            status = "Severe Croup (รุนแรง)";
+            action = "🚨 Action: รายงานแพทย์ด่วน! ให้ O2, Nebulized Adrenaline และพิจารณา Admit ICU";
+            bg = "#fee2e2"; color = "#b91c1c";
+        }
+
+        resBox.style.display = "block";
+        resBox.style.backgroundColor = bg;
+        document.getElementById('sc').innerText = "Total Score: " + t;
+        document.getElementById('sc').style.color = color;
+        document.getElementById('st').innerText = status;
+        document.getElementById('st').style.color = color;
+        document.getElementById('action').innerText = action;
+        document.getElementById('action').style.color = color;
+        window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    new QRCode(document.getElementById("qrcode"), { text: window.location.href, width: 100, height: 100 });
+    function toggleQR() {
+        let x = document.getElementById("qr-cont");
+        x.style.display = (x.style.display === "none") ? "flex" : "none";
+    }
+</script>
+</body>
+</html>
