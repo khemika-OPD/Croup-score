@@ -3,113 +3,174 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Westley Croup Score - Khemika-OPD Takhli</title>
+    <title>Downes score (Croup score) - OPD Takhli</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <style>
-        :root { --primary: #0ea5e9; --secondary: #db2777; --bg: #fdf2f8; }
-        body { font-family: 'Sarabun', sans-serif; background-color: var(--bg); margin: 0; padding: 20px; display: flex; justify-content: center; }
-        .container { background: white; max-width: 500px; width: 100%; border-radius: 25px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 1px solid #fbcfe8; }
-        .header { background: linear-gradient(135deg, #0ea5e9 0%, #db2777 100%); color: white; padding: 30px; text-align: center; }
-        .content { padding: 25px; }
-        .item { margin-bottom: 15px; padding: 12px; border-radius: 12px; background: #fffafb; border: 1px solid #fce7f3; }
-        label { display: block; font-weight: bold; margin-bottom: 8px; color: #831843; font-size: 15px; }
-        select { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #f9a8d4; font-size: 14px; background-color: white; }
-        .calc-btn { width: 100%; padding: 18px; background: linear-gradient(to right, #0ea5e9, #db2777); color: white; border: none; border-radius: 15px; font-size: 20px; font-weight: bold; cursor: pointer; margin-top: 10px; }
-        #result-box { margin-top: 25px; padding: 20px; border-radius: 15px; text-align: center; display: none; }
-        .footer { background: #f8fafc; padding: 20px; text-align: center; font-size: 14px; color: #64748b; }
-        .dev-name { color: #db2777; font-weight: bold; }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #fff7ed; color: #1e293b; display: flex; justify-content: center; padding: 15px; min-height: 100vh; }
+        .container { background: white; max-width: 450px; width: 100%; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 25px rgba(249, 159, 67, 0.15); border: 1px solid #fed7aa; display: flex; flex-direction: column; }
+        .header { background: linear-gradient(135deg, #ff9f43 0%, #ff7675 100%); color: white; padding: 22px 15px; text-align: center; position: relative; }
+        .header h1 { font-size: 18px; font-weight: bold; margin-bottom: 4px; }
+        .header p { opacity: 0.95; font-size: 12px; color: #fff5eb; }
+        .hub-btn { position: absolute; top: 15px; left: 15px; background: rgba(255, 255, 255, 0.2); color: white; text-decoration: none; font-size: 11px; padding: 5px 10px; border-radius: 6px; font-weight: bold; border: 1px solid rgba(255, 255, 255, 0.3); transition: 0.2s; }
+        .content { padding: 20px; flex-grow: 1; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 13px; font-weight: bold; color: #7f8c8d; margin-bottom: 6px; }
+        .form-control { width: 100%; padding: 12px; border: 2px solid #fed7aa; border-radius: 8px; font-size: 14px; font-weight: bold; outline: none; background: #fffaf5; color: #1e293b; }
+        .submit-btn { width: 100%; padding: 14px; background: #ff9f43; color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; box-shadow: 0 4px 6px rgba(249, 159, 67, 0.2); }
+        .result-card { border-radius: 14px; padding: 20px; margin-top: 20px; display: none; border: 2px solid #fed7aa; }
+        .btn-reset { width: 100%; padding: 12px; background: #64748b; color: white; border: none; border-radius: 8px; margin-top: 15px; cursor: pointer; font-size: 14px; font-weight: bold; }
+        .qr-section { text-align: center; padding: 15px 10px 5px 10px; border-top: 1px dashed #fed7aa; margin-top: 20px; display: none; }
+        .btn-qr { background: #fff7ed; color: #d35400; padding: 10px 18px; border-radius: 20px; font-size: 14px; border: 1px solid #fed7aa; width: 100%; font-weight: bold; }
+        #qrcode { display: flex; justify-content: center; margin-top: 15px; padding: 10px; background: #ffffff; border-radius: 10px; }
+        footer { background: #1e293b; color: #cbd5e1; text-align: center; padding: 12px; font-size: 11px; }
     </style>
 </head>
 <body>
+
 <div class="container">
     <div class="header">
-        <h1>Westley Croup Score</h1>
-        <p>ประเมินความรุนแรงโรคครูปในเด็ก</p>
+        <a href="https://khemika-opd.github.io/OPD-Takhli-Digital-Toolkit/" class="hub-btn">⬅️ ถอยกลับ</a>
+        <h1>Downes score (Croup score)</h1>
+        <p>การประเมินภาวะทางเดินหายใจอุดกั้นส่วนบนในเด็ก รพ.ตาคลี</p>
     </div>
+
     <div class="content">
-        <div class="item"><label>1. เสียงหายใจเข้า (Inspiratory Stridor)</label><select id="q1">
-            <option value="0">0: ไม่มี</option>
-            <option value="1">1: มีเมื่อร้องหรือทำกิจกรรม</option>
-            <option value="2">2: มีขณะพัก</option>
-        </select></div>
-        
-        <div class="item"><label>2. การดึงรั้งของทรวงอก (Retractions)</label><select id="q2">
-            <option value="0">0: ไม่มี</option>
-            <option value="1">1: เล็กน้อย (Mild)</option>
-            <option value="2">2: ปานกลาง (Moderate)</option>
-            <option value="3">3: รุนแรง (Severe)</option>
-        </select></div>
+        <!-- 1. ไอ -->
+        <div class="form-group">
+            <label>🗣️ อาการไอ</label>
+            <select id="param-cough" class="form-control">
+                <option value="0">ไม่มีไอเสียงก้อง/ไม่แหบ (0 คะแนน)</option>
+                <option value="1">ร้องเสียงแหบ (1 คะแนน)</option>
+                <option value="2">ไอเสียงก้อง (2 คะแนน)</option>
+            </select>
+        </div>
 
-        <div class="item"><label>3. การเข้าของลมในปอด (Air Entry)</label><select id="q3">
-            <option value="0">0: ปกติ</option>
-            <option value="1">1: ลดลงเล็กน้อย</option>
-            <option value="2">2: ลดลงอย่างมาก</option>
-        </select></div>
+        <!-- 2. เสียง stridor -->
+        <div class="form-group">
+            <label>🔊 เสียง stridor</label>
+            <select id="param-stridor" class="form-control">
+                <option value="0">ไม่มี (0 คะแนน)</option>
+                <option value="1">มีขณะหายใจเข้า (1 คะแนน)</option>
+                <option value="2">มีขณะหายใจเข้าและหายใจออก (2 คะแนน)</option>
+            </select>
+        </div>
 
-        <div class="item"><label>4. ภาวะเขียว (Cyanosis)</label><select id="q4">
-            <option value="0">0: ไม่มี</option>
-            <option value="4">4: มีเมื่อร้องหรือทำกิจกรรม</option>
-            <option value="5">5: มีขณะพัก</option>
-        </select></div>
+        <!-- 3. เสียงหายใจเข้า -->
+        <div class="form-group">
+            <label>🫁 เสียงหายใจเข้า (Air Entry)</label>
+            <select id="param-airentry" class="form-control">
+                <option value="0">ปกติ (0 คะแนน)</option>
+                <option value="1">harsh breath sound / rhonchi (1 คะแนน)</option>
+                <option value="2">ช้าและเข้ายาก (2 คะแนน)</option>
+            </select>
+        </div>
 
-        <div class="item"><label>5. ระดับความรู้สึกตัว (Consciousness)</label><select id="q5">
-            <option value="0">0: ปกติ/ตื่นดี</option>
-            <option value="5">5: ซึมลง/สับสน/ไม่รู้สึกตัว</option>
-        </select></div>
+        <!-- 4. Chest retraction และ nasal flaring -->
+        <div class="form-group">
+            <label>😮 การดึงรั้งของอกและปีกจมูก (Retraction & Flaring)</label>
+            <select id="param-retraction" class="form-control">
+                <option value="0">ไม่มี (0 คะแนน)</option>
+                <option value="1">มี nasal flaring & suprasternal retraction (1 คะแนน)</option>
+                <option value="2">มีเหมือนข้อ 1 ร่วมกับ subcostal & intercostal retraction (2 คะแนน)</option>
+            </select>
+        </div>
 
-        <button class="calc-btn" onclick="calcCroup()">ประเมินความรุนแรง</button>
-        
-        <div id="result-box">
-            <div id="sc" style="font-size: 32px; font-weight: bold;"></div>
-            <div id="st" style="font-size: 20px; margin-top: 10px; font-weight: bold;"></div>
-            <div id="action" style="font-size: 15px; margin-top: 10px; line-height: 1.4;"></div>
+        <!-- 5. เขียว -->
+        <div class="form-group">
+            <label>💙 ภาวะเขียว (Cyanosis)</label>
+            <select id="param-cyanosis" class="form-control">
+                <option value="0">ไม่มี (0 คะแนน)</option>
+                <option value="1">เขียวขณะไม่ได้ให้ออกซิเจน (1 คะแนน)</option>
+                <option value="2">เขียวขณะให้ออกซิเจน 40% (2 คะแนน)</option>
+            </select>
+        </div>
+
+        <button class="submit-btn" onclick="calculateDownesScore()">🧬 ประมวลผล Downes Score</button>
+
+        <!-- ผลลัพธ์การประเมิน -->
+        <div id="result-card" class="result-card">
+            <div style="text-align: center; margin-bottom: 12px;">
+                <span style="font-size: 14px; font-weight: bold; color: #4b5563;">Total Downes Score =</span>
+                <h2 id="res-score" style="font-size: 50px; font-weight: 800; margin: 5px 0; color: #e67e22;">0</h2>
+                <span id="res-badge" style="padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: bold; color: white;">-</span>
+            </div>
+            
+            <div class="advise-box" style="background: #ffffff; border-radius: 10px; padding: 12px; margin-top: 12px; font-size: 13px; line-height: 1.5; border: 1px dashed #ff9f43;">
+                <strong>🏥 แนวทางปฏิบัติทางการพยาบาล:</strong><br>
+                <span id="advise-text">-</span>
+            </div>
+
+            <button class="btn-reset" onclick="resetForm()">🔄 ประเมินเคสถัดไป</button>
+        </div>
+
+        <div class="qr-section" id="qr-area">
+            <button class="btn-qr" onclick="toggleQR()">แสดง/ซ่อน QR สำหรับแชร์</button>
+            <div id="qr-container" style="display:none;"><div id="qrcode"></div></div>
         </div>
     </div>
-    <div style="text-align:center; padding:10px;">
-        <button onclick="toggleQR()" style="border:none; background:none; cursor:pointer; color:#999; font-size:12px;">[ QR Code ]</button>
-        <div id="qr-cont" style="display:none; justify-content:center; margin-top:10px;"><div id="qrcode"></div></div>
-    </div>
-    <div class="footer">พัฒนาโดย <span class="dev-name">Khemika-OPD Takhli</span></div>
+
+    <footer>
+        © 2026 งานผู้ป่วยนอก โรงพยาบาลตาคลี | พัฒนาโดย Khemika Pongsri
+    </footer>
 </div>
 
 <script>
-    function calcCroup() {
-        let t = 0;
-        for(let i=1; i<=5; i++) t += parseInt(document.getElementById('q' + i).value);
-        
-        const resBox = document.getElementById('result-box');
-        let status = "", action = "", bg = "", color = "";
+    function calculateDownesScore() {
+        const cough = parseInt(document.getElementById('param-cough').value);
+        const stridor = parseInt(document.getElementById('param-stridor').value);
+        const airentry = parseInt(document.getElementById('param-airentry').value);
+        const retraction = parseInt(document.getElementById('param-retraction').value);
+        const cyanosis = parseInt(document.getElementById('param-cyanosis').value);
 
-        if (t <= 2) {
-            status = "Mild Croup (เล็กน้อย)";
-            action = "✅ Action: ให้ Dexamethasone (0.15-0.6 mg/kg) กินครั้งเดียว และสังเกตอาการที่บ้านได้";
-            bg = "#d1fae5"; color = "#065f46";
-        } else if (t <= 7) {
-            status = "Moderate Croup (ปานกลาง)";
-            action = "⚠️ Action: ให้ Nebulized Adrenaline และ Dexamethasone สังเกตอาการที่ ER อย่างน้อย 4 ชม.";
-            bg = "#fef3c7"; color = "#92400e";
+        const totalScore = cough + stridor + airentry + retraction + cyanosis;
+
+        const resScore = document.getElementById('res-score');
+        const resBadge = document.getElementById('res-badge');
+        const adviseText = document.getElementById('advise-text');
+        const resCard = document.getElementById('result-card');
+
+        let level = ""; let color = ""; let bgCard = ""; let adv = "";
+
+        // การแปรผลทางคลินิกตามเกณฑ์ Downes Score
+        if (totalScore <= 3) {
+            level = "ความเสี่ยงระดับต่ำ (Mild Croup)"; color = "#10b981"; bgCard = "#f0fdf4";
+            adv = "ผู้ป่วยมีอาการอุดกั้นทางเดินหายใจระดับเล็กน้อย ดูแลให้นอนพักในบรรยากาศที่สงบ ให้การพยาบาลอย่างนุ่มนวลเพื่อลดความกระวนกระวาย สังเกตอาการทางระบบหายใจและรายงานแพทย์เพื่อพิจารณาการให้ยาตามแผนการรักษา";
+        } else if (totalScore <= 6) {
+            level = "ความเสี่ยงระดับปานกลาง (Moderate Croup)"; color = "#d35400"; bgCard = "#fff7ed";
+            adv = "⚠️ อาการปานกลาง! รายงานแพทย์ทันที เตรียมอุปกรณ์ให้ออกซิเจน พ่นยา Nebulized Epinephrine และให้ยา Corticosteroid ตามสั่งการรักษา ตรวจติดตามสัญญาณชีพและลักษณะการหายใจอย่างใกล้ชิดทุก 15-30 นาที";
         } else {
-            status = "Severe Croup (รุนแรง)";
-            action = "🚨 Action: รายงานแพทย์ด่วน! ให้ O2, Nebulized Adrenaline และพิจารณา Admit ICU";
-            bg = "#fee2e2"; color = "#b91c1c";
+            level = "ความเสี่ยงระดับรุนแรงวิกฤต (Severe Croup)"; color = "#dc2626"; bgCard = "#fef2f2";
+            adv = "🚨 ภาวะวิกฤตทางเดินหายใจอุดกั้นรุนแรง! ตามทีมนำกู้ชีพและรายงานกุมารแพทย์/แพทย์เวรด่วนที่สุด ดันรถ Emergency Cart เข้าประชิดเตียง เตรียมอุปกรณ์สำหรับเปิดทางเดินหายใจขั้นสูง (Intubation) และงดน้ำงดอาหารผู้ป่วยทันที";
         }
 
-        resBox.style.display = "block";
-        resBox.style.backgroundColor = bg;
-        document.getElementById('sc').innerText = "Total Score: " + t;
-        document.getElementById('sc').style.color = color;
-        document.getElementById('st').innerText = status;
-        document.getElementById('st').style.color = color;
-        document.getElementById('action').innerText = action;
-        document.getElementById('action').style.color = color;
-        window.scrollTo(0, document.body.scrollHeight);
+        resScore.innerText = totalScore;
+        resScore.style.color = color;
+        resBadge.innerText = level;
+        resBadge.style.backgroundColor = color;
+        adviseText.innerHTML = adv;
+        
+        resCard.style.display = 'block';
+        resCard.style.backgroundColor = bgCard;
+        document.getElementById('qr-area').style.display = 'block';
     }
 
-    new QRCode(document.getElementById("qrcode"), { text: window.location.href, width: 100, height: 100 });
+    var qrcode = new QRCode(document.getElementById("qrcode"), { text: window.location.href, width: 128, height: 128 });
     function toggleQR() {
-        let x = document.getElementById("qr-cont");
-        x.style.display = (x.style.display === "none") ? "flex" : "none";
+        var x = document.getElementById("qr-container");
+        x.style.display = (x.style.display === "none") ? "block" : "none";
+    }
+
+    function resetForm() {
+        document.getElementById('param-cough').selectedIndex = 0;
+        document.getElementById('param-stridor').selectedIndex = 0;
+        document.getElementById('param-airentry').selectedIndex = 0;
+        document.getElementById('param-retraction').selectedIndex = 0;
+        document.getElementById('param-cyanosis').selectedIndex = 0;
+        document.getElementById('result-card').style.display = 'none';
+        document.getElementById('qr-area').style.display = 'none';
     }
 </script>
+
 </body>
 </html>
